@@ -33,3 +33,11 @@
 転置と反転でいい。 `reverse-map` とかあったらぴったりなんだけど。。。
 
 - `($ reverse $ apply map list mat)`
+
+### 1行ずつスクロール
+
+- `(pair-for-each (^ (mat) ...) mat)`
+
+### 1列ずつスクロール
+
+- `(apply pair-for-each (^ mat ...) mat)`
