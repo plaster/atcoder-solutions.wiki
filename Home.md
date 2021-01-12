@@ -18,7 +18,18 @@
 
 ### 上下反転
 
-`(reverse ls)`
+- `(reverse mat)`
 
 ### 左右反転
 
+- `(map reverse mat)`
+
+### 転置
+
+- `(apply map list mat)`
+
+### 90度回転
+
+転置と反転でいい。 `reverse-map` とかあったらぴったりなんだけど。。。
+
+- `($ reverse $ apply map list mat)`
