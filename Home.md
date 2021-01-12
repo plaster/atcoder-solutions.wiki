@@ -41,3 +41,28 @@
 ### 1列ずつスクロール
 
 - `(apply pair-for-each (^ mat ...) mat)`
+
+## シーケンス一般
+
+インデックスアクセスは書きづらい。リストでうまくやるコツ
+
+### 隣の要素がほしい
+
+- `(for-each (^ (e1 e2) ...) ls (cdr ls))`
+- `(for-each (^ (e1 e2 e3) ...) ls (cdr ls) (cddr ls))`
+- ほしいだけ並べられるけど、リストが短すぎると `for-each` 以前にエラーなので注意。
+- もちろん `map` でもいい。
+
+### ツリーのtraverse
+
+`fold` が使えるはず。
+
+```
+(define (traverse seed tree)
+  (cond ;; もしくは match tree とかになるかもね
+    [ <終了条件をまずは判定する> <終了するときの戻り値> ]
+    [ <子ノードのリストを取り出して束縛>
+      (fold traverse seed children)
+      ]
+      ))
+```
